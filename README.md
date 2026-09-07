@@ -92,29 +92,29 @@ Most network teams juggle a patchwork of tools: one for pinging devices, another
 ## 5. System Architecture
 
 ```
-┌─────────────────────────┐        REST / WebSocket        ┌──────────────────────────────┐
+┌─────────────────────────┐        REST / WebSocket         ┌───────────────────────────────┐
 │   React + TypeScript    │ ◄─────────────────────────────► │           FastAPI             │
-│   Dashboard (Vite)      │        http://localhost:8000    │   backend/main.py + routers    │
-└─────────────────────────┘                                  └───────────────┬───────────────┘
+│   Dashboard (Vite)      │        http://localhost:8000    │   backend/main.py + routers   │
+└─────────────────────────┘                                 └───────────────┬───────────────┘
                                                                               │
                              ┌────────────────────────────────────────────────┼────────────────────────────────┐
-                             │                          │                     │                                 │
-                     ┌───────▼───────┐         ┌────────▼────────┐   ┌────────▼────────┐              ┌─────────▼─────────┐
-                     │  Discovery     │         │  SSH / Netmiko   │   │  Background       │              │  Packet Sniffer    │
-                     │  (LLDP/CDP/    │         │  Terminal &      │   │  Workers           │              │  (PyShark, over    │
-                     │  ICMP over     │         │  Config Push     │   │  (ping, metrics,   │              │  WebSocket)        │
-                     │  SNMP)         │         │                  │   │  backups)          │              │                    │
-                     └───────┬───────┘         └────────┬────────┘   └────────┬────────┘              └─────────┬─────────┘
-                             │                           │                    │                                  │
-                             └─────────────┬─────────────┴───────────┬────────┘                                  │
-                                            │                         │                                          │
-                                   ┌────────▼────────┐      ┌─────────▼─────────┐                                │
-                                   │  SNMP Trap        │      │  SQLite            │◄──────────────────────────────┘
-                                   │  Receiver (UDP    │      │  (devices,         │
-                                   │  162) → Incidents │      │  metrics, backups, │
-                                   └───────────────────┘      │  incidents, links, │
-                                                               │  users, settings)  │
-                                                               └────────────────────┘
+                             │                          │                     │                                │
+                     ┌───────▼───────┐         ┌────────▼────────┐   ┌────────▼────────┐             ┌─────────▼─────────┐
+                     │  Discovery    │         │  SSH / Netmiko  │   │  Background     │             │  Packet Sniffer   │
+                     │  (LLDP/CDP/   │         │  Terminal &     │   │  Workers        │             │  (PyShark, over   │
+                     │  ICMP over    │         │  Config Push    │   │  (ping, metrics,│             │  WebSocket)       │
+                     │  SNMP)        │         │                 │   │  backups)       │             │                   │
+                     └───────┬───────┘         └────────┬────────┘   └────────┬────────┘             └─────────┬─────────┘
+                             │                           │                    │                                │
+                             └─────────────┬─────────────┴───────────┬────────┘                                │
+                                            │                         │                                        │
+                                   ┌─────────▼────────┐      ┌─────────▼──────────┐                            │
+                                   │ SNMP Trap        │      │  SQLite            │◄───────────────────────────┘
+                                   │ Receiver (UDP    │      │  (devices,         │
+                                   │ 162) → Incidents │      │  metrics, backups, │
+                                   └──────────────────┘      │  incidents, links, │
+                                                             │  users, settings)  │
+                                                             └────────────────────┘
 ```
 
 **Flow summary:**

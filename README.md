@@ -341,8 +341,6 @@ Configuration is managed via environment variables (`backend/.env`, based on `.e
 | `ENVIRONMENT` | Runtime environment name (`demo`, `production`, etc.) | `demo` |
 | `SEED_DEVICE_USERNAME` / `SEED_DEVICE_PASSWORD` | Optional — used only when bootstrapping a brand-new empty database with a default device list | unset |
 
-> ⚠️ Never commit a real `.env` file. `SECRET_KEY` must be changed from the default before any non-local use — the backend prints a security warning at startup if it isn't.
-
 ---
 
 ## 13. Testing

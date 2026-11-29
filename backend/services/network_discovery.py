@@ -472,3 +472,5 @@ def get_topology_data(db) -> Dict[str, Any]:
             })
 
     return {"nodes": nodes, "edges": edges}
+
+
